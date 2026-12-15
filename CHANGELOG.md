@@ -1,19 +1,18 @@
 
 # Changelog
 
-All important changes to this project will be documented here.
+## v1.2.1
+- Resolved merge conflicts.
+- Combined search and issue/return features.
+- Improved book status handling.
 
-## [1.0.0] - Initial Release
-- Added new books.
-- Displayed all library books.
-- Added automatic book IDs.
-- Added availability status.
+## v1.2.0
+- Added book issuing functionality.
+- Added book returning functionality.
 
-## [1.1.0] - Planned
-- Add book search functionality.
+## v1.1.0
+- Added book search functionality.
 
-## [1.2.0] - Planned
-- Add issue and return book functionality.
-
-## [1.2.1] - Planned
-- Bug fixes and improvements.
+## v1.0.0
+- Created initial Library Manager.
+- Added and displayed books.

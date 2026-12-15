@@ -2,61 +2,66 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <limits>
-
 using namespace std;
 
 struct Book {
     int id;
     string title;
     string author;
-    bool available;
 };
 
 vector<Book> books;
-int nextId = 1;
 
 void addBook() {
-    Book book;
+    Book b;
 
-    book.id = nextId++;
+    cout << "Enter Book ID: ";
+    cin >> b.id;
+    cin.ignore();
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Enter Book Title: ";
+    getline(cin, b.title);
 
-    cout << "Enter book title: ";
-    getline(cin, book.title);
+    cout << "Enter Author: ";
+    getline(cin, b.author);
 
-    cout << "Enter author name: ";
-    getline(cin, book.author);
-
-    if (book.title.empty() || book.author.empty()) {
-        cout << "Title and author cannot be empty.\n";
-        nextId--;
-        return;
-    }
-
-    book.available = true;
-    books.push_back(book);
-
+    books.push_back(b);
     cout << "Book added successfully!\n";
-    cout << "Book ID: " << book.id << "\n";
 }
 
 void displayBooks() {
     if (books.empty()) {
-        cout << "No books available in the library.\n";
+        cout << "No books available.\n";
         return;
     }
 
-    cout << "\n========== LIBRARY BOOKS ==========\n";
+    for (const Book& b : books) {
+        cout << "\nID: " << b.id;
+        cout << "\nTitle: " << b.title;
+        cout << "\nAuthor: " << b.author << "\n";
+    }
+}
 
-    for (const Book& book : books) {
-        cout << "ID: " << book.id << "\n";
-        cout << "Title: " << book.title << "\n";
-        cout << "Author: " << book.author << "\n";
-        cout << "Status: "
-             << (book.available ? "Available" : "Issued") << "\n";
-        cout << "----------------------------------\n";
+void searchBook() {
+    string searchTitle;
+    bool found = false;
+
+    cin.ignore();
+    cout << "Enter book title to search: ";
+    getline(cin, searchTitle);
+
+    for (const Book& b : books) {
+        if (b.title == searchTitle) {
+            cout << "\nBook Found!";
+            cout << "\nID: " << b.id;
+            cout << "\nTitle: " << b.title;
+            cout << "\nAuthor: " << b.author << "\n";
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "Book not found.\n";
     }
 }
 
@@ -64,37 +69,24 @@ int main() {
     int choice;
 
     do {
-        cout << "\n========== LIBRARY MANAGER ==========\n";
+        cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-        cout << "3. Exit\n";
-        cout << "Enter your choice: ";
+        cout << "3. Search Book\n";
+        cout << "0. Exit\n";
+        cout << "Enter choice: ";
 
-        if (!(cin >> choice)) {
-            cout << "Invalid input. Please enter a number.\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
+        cin >> choice;
 
         switch (choice) {
-            case 1:
-                addBook();
-                break;
-
-            case 2:
-                displayBooks();
-                break;
-
-            case 3:
-                cout << "Thank you for using Library Manager!\n";
-                break;
-
-            default:
-                cout << "Invalid choice. Try again.\n";
+            case 1: addBook(); break;
+            case 2: displayBooks(); break;
+            case 3: searchBook(); break;
+            case 0: cout << "Goodbye!\n"; break;
+            default: cout << "Invalid choice!\n";
         }
 
-    } while (choice != 3);
+    } while (choice != 0);
 
     return 0;
 }

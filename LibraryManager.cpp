@@ -8,6 +8,7 @@ struct Book {
     int id;
     string title;
     string author;
+    bool issued = false;
 };
 
 vector<Book> books;
@@ -38,21 +39,23 @@ void displayBooks() {
     for (const Book& b : books) {
         cout << "\nID: " << b.id;
         cout << "\nTitle: " << b.title;
-        cout << "\nAuthor: " << b.author << "\n";
+        cout << "\nAuthor: " << b.author;
+        cout << "\nStatus: " << (b.issued ? "Issued" : "Available");
+        cout << "\n";
     }
 }
 
 void searchBook() {
-    string searchTitle;
+    string title;
     bool found = false;
 
     cin.ignore();
-    cout << "Enter book title to search: ";
-    getline(cin, searchTitle);
+    cout << "Enter title to search: ";
+    getline(cin, title);
 
     for (const Book& b : books) {
-        if (b.title == searchTitle) {
-            cout << "\nBook Found!";
+        if (b.title == title) {
+            cout << "\nBook found!";
             cout << "\nID: " << b.id;
             cout << "\nTitle: " << b.title;
             cout << "\nAuthor: " << b.author << "\n";
@@ -65,6 +68,46 @@ void searchBook() {
     }
 }
 
+void issueBook() {
+    int id;
+    cout << "Enter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.issued) {
+                b.issued = true;
+                cout << "Book issued successfully!\n";
+            } else {
+                cout << "Book is already issued.\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found.\n";
+}
+
+void returnBook() {
+    int id;
+    cout << "Enter Book ID to return: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (b.issued) {
+                b.issued = false;
+                cout << "Book returned successfully!\n";
+            } else {
+                cout << "Book was not issued.\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found.\n";
+}
+
 int main() {
     int choice;
 
@@ -73,6 +116,8 @@ int main() {
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
         cout << "3. Search Book\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
         cout << "0. Exit\n";
         cout << "Enter choice: ";
 
@@ -82,10 +127,11 @@ int main() {
             case 1: addBook(); break;
             case 2: displayBooks(); break;
             case 3: searchBook(); break;
+            case 4: issueBook(); break;
+            case 5: returnBook(); break;
             case 0: cout << "Goodbye!\n"; break;
             default: cout << "Invalid choice!\n";
         }
-
     } while (choice != 0);
 
     return 0;

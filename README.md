@@ -1,33 +1,25 @@
 
 # Library Manager
 
-A simple C++ console application for managing library books.
+A simple C++ console-based Library Management System.
 
-## Version 1.0.0 Features
-
-- Add new books.
+## Features
+- Add books.
 - Display all books.
-- Automatically assign book IDs.
-- Display book availability status.
+- Search books.
+- Issue books.
+- Return books.
 
-## Technology
-
+## Technologies
 - C++
 - Git
 - GitHub
-- Visual Studio Code
 
-## How to Run
+## Project Versions
+- v1.0.0: Initial version.
+- v1.1.0: Search feature.
+- v1.2.0: Issue and return features.
+- v1.2.1: Bug fixes.
 
-Compile the program:
-
-```bash
-g++ -std=c++17 -Wall -Wextra LibraryManager.cpp -o LibraryManager.exe
-```
-
-Run the program:
-
-```bash
-./LibraryManager.exe
-```
-Project status: Basic Library Manager.
+## Project Status
+Basic Library Manager.
